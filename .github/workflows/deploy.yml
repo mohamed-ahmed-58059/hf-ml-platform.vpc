@@ -9,6 +9,7 @@ permissions:
 
 jobs:
   deploy:
+    if: github.repository == 'mohamed-ahmed-58059/hf-ml-platform.vpc'
     runs-on: ubuntu-latest
 
     steps:
