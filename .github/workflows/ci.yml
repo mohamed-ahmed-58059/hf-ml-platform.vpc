@@ -8,7 +8,9 @@ on:
 
 jobs:
   lint-and-test:
-    if: github.repository == 'mohamed-ahmed-58059/hf-ml-platform.vpc'
+    if: |
+      github.repository == 'mohamed-ahmed-58059/hf-ml-platform.vpc' &&
+      github.actor == 'mohamed-ahmed-58059'
     runs-on: ubuntu-latest
 
     steps:
