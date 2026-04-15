@@ -14,7 +14,7 @@ jobs:
   lint-and-test:
     if: |
       github.repository == 'mohamed-ahmed-58059/hf-ml-platform.vpc' &&
-      (github.actor == 'mohamed-ahmed-58059' || github.actor == 'dependabot[bot]')
+      github.actor == 'mohamed-ahmed-58059'
     timeout-minutes: 10
     runs-on: ubuntu-latest
 
