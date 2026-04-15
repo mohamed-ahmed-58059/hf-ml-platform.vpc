@@ -6,30 +6,29 @@ VPC infrastructure for the HuggingFace ML Inference Platform, built with AWS CDK
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    Internet((Internet))
-    IGW[Internet Gateway]
-
-    subgraph VPC["VPC — 10.0.0.0/16"]
-        subgraph AZ_A["us-east-1a"]
-            PubA["Public Subnet\n10.0.0.0/24\nALB"]
-            NAT[NAT Gateway]
-            PrivA["Private Subnet\n10.0.2.0/24\nECS"]
-        end
-
-        subgraph AZ_B["us-east-1b"]
-            PubB["Public Subnet\n10.0.1.0/24\nALB"]
-            PrivB["Private Subnet\n10.0.3.0/24\nECS"]
-        end
-    end
-
-    Internet --> IGW
-    IGW --> PubA
-    IGW --> PubB
-    PubA --> NAT
-    NAT --> PrivA
-    NAT --> PrivB
+```
+                          Internet
+                             │
+                        ┌────┴────┐
+                        │   IGW   │
+                        └────┬────┘
+                             │
+              ┌──────────────┴──────────────┐
+              │       VPC 10.0.0.0/16       │
+              │                             │
+              │   us-east-1a   us-east-1b   │
+              │  ┌──────────┐ ┌──────────┐  │
+              │  │  Public  │ │  Public  │  │
+              │  │10.0.0/24 │ │10.0.1/24 │  │
+              │  │  (ALB)   │ │  (ALB)   │  │
+              │  └────┬─────┘ └──────────┘  │
+              │       │ NAT GW              │
+              │  ┌────┴─────┐ ┌──────────┐  │
+              │  │  Private │ │  Private │  │
+              │  │10.0.2/24 │ │10.0.3/24 │  │
+              │  │  (ECS)   │ │  (ECS)   │  │
+              │  └──────────┘ └──────────┘  │
+              └─────────────────────────────┘
 ```
 
 **Resources created:**
