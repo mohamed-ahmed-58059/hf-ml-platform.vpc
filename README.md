@@ -1,32 +1,36 @@
 # hf-ml-platform.vpc
 
+![CI](https://github.com/mohamed-ahmed-58059/hf-ml-platform.vpc/actions/workflows/ci.yml/badge.svg)
+
 VPC infrastructure for the HuggingFace ML Inference Platform, built with AWS CDK (Python). This is one component of a larger production-style ML platform designed to serve open-source HuggingFace models through a secure REST API on AWS.
 
 ## Architecture
 
-```
-                          Internet
-                             │
-                        ┌────┴────┐
-                        │   IGW   │
-                        └────┬────┘
-                             │
-              ┌──────────────┴──────────────┐
-              │       VPC 10.0.0.0/16       │
-              │                             │
-              │   us-east-1a   us-east-1b   │
-              │  ┌──────────┐ ┌──────────┐  │
-              │  │  Public  │ │  Public  │  │
-              │  │10.0.0/24 │ │10.0.1/24 │  │
-              │  │  (ALB)   │ │  (ALB)   │  │
-              │  └────┬─────┘ └──────────┘  │
-              │       │ NAT GW              │
-              │  ┌────┴─────┐ ┌──────────┐  │
-              │  │  Private │ │  Private │  │
-              │  │10.0.2/24 │ │10.0.3/24 │  │
-              │  │  (ECS)   │ │  (ECS)   │  │
-              │  └──────────┘ └──────────┘  │
-              └─────────────────────────────┘
+```mermaid
+graph TD
+    Internet((Internet))
+
+    subgraph VPC["VPC — 10.0.0.0/16"]
+        IGW[Internet Gateway]
+
+        subgraph AZ_A["us-east-1a"]
+            PubA["Public Subnet\n10.0.0.0/24\n(ALB)"]
+            NAT[NAT Gateway]
+            PrivA["Private Subnet\n10.0.2.0/24\n(ECS)"]
+        end
+
+        subgraph AZ_B["us-east-1b"]
+            PubB["Public Subnet\n10.0.1.0/24\n(ALB)"]
+            PrivB["Private Subnet\n10.0.3.0/24\n(ECS)"]
+        end
+    end
+
+    Internet --> IGW
+    IGW --> PubA
+    IGW --> PubB
+    PubA --> NAT
+    NAT --> PrivA
+    NAT --> PrivB
 ```
 
 **Resources created:**
