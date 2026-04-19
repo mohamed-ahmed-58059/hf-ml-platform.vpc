@@ -55,3 +55,14 @@ class TestVpcStack(unittest.TestCase):
             "AWS::EC2::VPC",
             {"Tags": Match.array_with([{"Key": "Branch", "Value": "test"}])},
         )
+
+    def test_vpc_id_output(self):
+        self.template.has_output("VpcId", {"Export": {"Name": "HfMlPlatformVpcId"}})
+
+    def test_private_subnet_outputs(self):
+        self.template.has_output("PrivateSubnetId1", {"Export": {"Name": "HfMlPlatformPrivateSubnetId1"}})
+        self.template.has_output("PrivateSubnetId2", {"Export": {"Name": "HfMlPlatformPrivateSubnetId2"}})
+
+    def test_public_subnet_outputs(self):
+        self.template.has_output("PublicSubnetId1", {"Export": {"Name": "HfMlPlatformPublicSubnetId1"}})
+        self.template.has_output("PublicSubnetId2", {"Export": {"Name": "HfMlPlatformPublicSubnetId2"}})
